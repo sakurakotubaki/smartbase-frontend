@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartBase Frontend
 
-## Getting Started
+Next.js 15 + TanStack Query による AIナレッジ管理システムのフロントエンド
 
-First, run the development server:
+## 技術スタック
+
+- Next.js 15 (App Router)
+- TypeScript
+- TanStack Query v5
+- React Hook Form + Zod
+- Tailwind CSS
+
+## クイックスタート
+
+1. **依存関係のインストール**
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **環境変数の設定**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`.env.local` ファイルを作成:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
 
-## Learn More
+3. **開発サーバーの起動**
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+[http://localhost:3000](http://localhost:3000) にアクセス
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 主要な画面
 
-## Deploy on Vercel
+- `/login` - ログイン画面
+- `/dashboard` - ダッシュボード（ナレッジ一覧）
+- `/knowledge/new` - ナレッジ作成
+- `/knowledge/[id]` - ナレッジ詳細
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 詳細なセットアップ
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+詳しくは [SETUP.md](./SETUP.md) を参照してください。
+
+## プロジェクト構成
+
+```
+src/
+├── app/              # Next.js ページ
+├── hooks/            # カスタムフック
+├── lib/              # ユーティリティ
+└── types/            # 型定義
+```
+
+## コマンド
+
+```bash
+pnpm dev      # 開発サーバー
+pnpm build    # ビルド
+pnpm start    # 本番起動
+pnpm lint     # コードチェック
+pnpm format   # フォーマット
+```
